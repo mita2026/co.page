@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUCOP - Presidency University Cover Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    padding:20px;
+}
+
+.form-box{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.form-box h2{
+    margin-bottom:15px;
+    color:#003366;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#002244;
+}
+
+.page{
+    width:210mm;
+    min-height:297mm;
+    background:white;
+    margin:20px auto;
+    padding:20mm;
+    display:none;
+}
+
+.logo{
+    width:120px;
+    display:block;
+    margin:auto;
+}
+
+.university{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+    color:#003366;
+}
+
+.country{
+    text-align:center;
+    font-size:18px;
+    margin-top:5px;
+}
+
+.line{
+    border-top:2px solid black;
+    margin:20px 0;
+}
+
+.cover-title{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    margin:50px 0;
+}
+
+.details{
+    margin-top:40px;
+    line-height:2.2;
+    font-size:20px;
+}
+
+.print-btn{
+    margin-top:30px;
+}
+
+@media print{
+
+    .form-box,
+    .print-btn{
+        display:none;
+    }
+
+    body{
+        background:white;
+        margin:0;
+        padding:0;
+    }
+
+    .page{
+        display:block !important;
+        margin:0;
+        width:210mm;
+        min-height:297mm;
+        box-shadow:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>Presidency University Cover Page Generator</h2>
+
+<input type="text" id="courseTitle" placeholder="Course Title">
+
+<input type="text" id="courseCode" placeholder="Course Code">
+
+<input type="text" id="studentName" placeholder="Student Name">
+
+<input type="text" id="studentId" placeholder="Student ID">
+
+<select id="department">
+<option value="Computer Science & Engineering (CSE)">Computer Science & Engineering (CSE)</option>
+<option value="Electrical & Electronic Engineering (EEE)">Electrical & Electronic Engineering (EEE)</option>
+<option value="Business Administration (BBA)">Business Administration (BBA)</option>
+<option value="English">English</option>
+<option value="Law">Law</option>
+<option value="Economics">Economics</option>
+<option value="Civil Engineering">Civil Engineering</option>
+<option value="Architecture">Architecture</option>
+</select>
+
+<input type="text" id="teacherName" placeholder="Teacher Name">
+
+<select id="designation">
+<option value="Lecturer">Lecturer</option>
+<option value="Senior Lecturer">Senior Lecturer</option>
+<option value="Assistant Professor">Assistant Professor</option>
+<option value="Associate Professor">Associate Professor</option>
+<option value="Professor">Professor</option>
+<option value="Chairman">Chairman</option>
+<option value="Dean">Dean</option>
+</select>
+
+<input type="date" id="date">
+
+<button onclick="generateCover()">
+Generate Cover Page
+</button>
+
+</div>
+
+<div id="coverPage" class="page">
+
+<img
+class="logo"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ_55i6QT1ZRJnuMBHHj8r17Ix7re51AJytK-tgj1-Dg&s=10"
+alt="Presidency University Logo">
+
+<div class="university">
+Presidency University
+</div>
+
+<div class="country">
+Bangladesh
+</div>
+
+<div class="line"></div>
+
+<div class="cover-title">
+ASSIGNMENT / REPORT
+</div>
+
+<div class="details">
+
+<p><b>Course Title:</b> <span id="outCourseTitle"></span></p>
+
+<p><b>Course Code:</b> <span id="outCourseCode"></span></p>
+
+<p><b>Submitted By:</b> <span id="outStudentName"></span></p>
+
+<p><b>Student ID:</b> <span id="outStudentId"></span></p>
+
+<p><b>Department:</b> <span id="outDepartment"></span></p>
+
+<br>
+
+<p><b>Submitted To:</b></p>
+
+<p><b>Name:</b> <span id="outTeacherName"></span></p>
+
+<p><b>Designation:</b> <span id="outDesignation"></span></p>
+
+<br>
+
+<p><b>Date:</b> <span id="outDate"></span></p>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">
+Print Cover Page
+</button>
+
+</div>
+
+<script>
+
+function generateCover(){
+
+document.getElementById("outCourseTitle").innerText =
+document.getElementById("courseTitle").value || "N/A";
+
+document.getElementById("outCourseCode").innerText =
+document.getElementById("courseCode").value || "N/A";
+
+document.getElementById("outStudentName").innerText =
+document.getElementById("studentName").value || "N/A";
+
+document.getElementById("outStudentId").innerText =
+document.getElementById("studentId").value || "N/A";
+
+document.getElementById("outDepartment").innerText =
+document.getElementById("department").value;
+
+document.getElementById("outTeacherName").innerText =
+document.getElementById("teacherName").value || "N/A";
+
+document.getElementById("outDesignation").innerText =
+document.getElementById("designation").value;
+
+document.getElementById("outDate").innerText =
+document.getElementById("date").value || "N/A";
+
+document.getElementById("coverPage").style.display="block";
+
+window.scrollTo({
+top:document.getElementById("coverPage").offsetTop,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
