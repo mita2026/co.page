@@ -7,76 +7,134 @@
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 body{
-    font-family:"Times New Roman",serif;
-    background:#f2f2f2;
-    padding:20px;
+font-family:"Times New Roman",serif;
+background:#f2f2f2;
+padding:20px;
 }
 
 .form{
-    max-width:700px;
-    margin:20px auto;
-    background:white;
-    padding:20px;
-    border-radius:10px;
+max-width:800px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
 }
 
-input{
-    width:100%;
-    padding:10px;
-    margin:5px 0 15px;
-    box-sizing:border-box;
+h2{
+margin-bottom:15px;
+color:#003366;
+}
+
+input,
+select,
+button{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+font-size:15px;
+}
+
+select{
+border:1px solid #ccc;
+border-radius:5px;
 }
 
 button{
-    width:100%;
-    padding:12px;
-    margin-bottom:10px;
-    background:#003366;
-    color:white;
-    border:none;
-    cursor:pointer;
+background:#003366;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#002855;
 }
 
 .cover{
-    width:210mm;
-    height:297mm;
-    margin:20px auto;
-    background:white;
-    border:2px solid black;
-    padding:15mm;
-    box-sizing:border-box;
-    text-align:center;
-    display:none;
+width:210mm;
+height:297mm;
+margin:20px auto;
+background:white;
+border:2px solid black;
+padding:15mm;
+box-sizing:border-box;
+text-align:center;
+display:none;
 }
 
 .logo{
-    width:80px;
-    margin-bottom:15px;
+width:80px;
+height:auto;
+margin-bottom:15px;
 }
 
 .university{
-    font-size:24px;
-    font-weight:bold;
+font-size:26px;
+font-weight:bold;
 }
 
 .department{
-    font-size:18px;
-    margin-top:10px;
+font-size:18px;
+margin-top:8px;
 }
 
 .heading{
-    margin-top:30px;
-    font-size:20px;
-    font-weight:bold;
+margin-top:30px;
+margin-bottom:25px;
+font-size:22px;
+font-weight:bold;
+text-transform:uppercase;
 }
 
 .section{
-    margin-top:35px;
+margin-top:35px;
+}
+
+.section h2{
+font-size:22px;
+margin-bottom:10px;
 }
 
 .footer{
-    margin-top:40px;
+margin-top:40px;
+font-size:18px;
+}
+
+@media print{
+
+@page{
+size:A4;
+margin:0;
+}
+
+.form,
+.printBtn{
+display:none !important;
+}
+
+body{
+background:white;
+margin:0;
+padding:0;
+}
+
+.cover{
+display:block !important;
+width:210mm;
+height:297mm;
+margin:0;
+border:none;
+}
+
 }
 
 </style>
@@ -88,7 +146,18 @@ button{
 
 <h2>Cover Page Generator</h2>
 
-<input type="text"
+<select id="coverType">
+<option value="ASSIGNMENT">Assignment</option>
+<option value="REPORT">Report</option>
+<option value="LAB REPORT">Lab Report</option>
+<option value="PROJECT REPORT">Project Report</option>
+<option value="INTERNSHIP REPORT">Internship Report</option>
+<option value="THESIS PAPER">Thesis Paper</option>
+<option value="TERM PAPER">Term Paper</option>
+</select>
+
+<input
+type="text"
 id="university"
 list="universities"
 value="Presidency University">
@@ -112,7 +181,6 @@ value="Presidency University">
 <option>Civil Engineering (CE)</option>
 <option>Mechanical Engineering (ME)</option>
 <option>Architecture</option>
-<option>Textile Engineering (TE)</option>
 <option>Software Engineering</option>
 <option>Information Technology (IT)</option>
 </optgroup>
@@ -124,7 +192,6 @@ value="Presidency University">
 <option>Marketing</option>
 <option>Management</option>
 <option>Human Resource Management</option>
-<option>Banking and Insurance</option>
 </optgroup>
 
 <optgroup label="Arts & Humanities">
@@ -133,7 +200,6 @@ value="Presidency University">
 <option>Bangla</option>
 <option>History</option>
 <option>Islamic Studies</option>
-<option>Philosophy</option>
 </optgroup>
 
 <optgroup label="Social Science">
@@ -141,8 +207,6 @@ value="Presidency University">
 <option>Sociology</option>
 <option>Political Science</option>
 <option>International Relations</option>
-<option>Public Administration</option>
-<option>Development Studies</option>
 </optgroup>
 
 <optgroup label="Science">
@@ -151,21 +215,17 @@ value="Presidency University">
 <option>Chemistry</option>
 <option>Statistics</option>
 <option>Environmental Science</option>
-<option>Biotechnology</option>
-<option>Microbiology</option>
-</optgroup>
-
-<optgroup label="Health & Medical">
-<option>Pharmacy</option>
-<option>Public Health</option>
-<option>Nursing</option>
 </optgroup>
 
 </select>
-<input type="text" id="courseTitle" placeholder="Course Title">
-<input type="text" id="courseCode" placeholder="Course Code">
-<select id="designation">
 
+<input type="text" id="courseTitle" placeholder="Course Title">
+
+<input type="text" id="courseCode" placeholder="Course Code">
+
+<input type="text" id="teacher" placeholder="Teacher Name">
+
+<select id="designation">
 <option>Lecturer</option>
 <option>Senior Lecturer</option>
 <option>Assistant Professor</option>
@@ -173,11 +233,14 @@ value="Presidency University">
 <option>Professor</option>
 <option>Chairman</option>
 <option>Dean</option>
-
 </select>
+
 <input type="text" id="student" placeholder="Student Name">
-<input type="text" id="id" placeholder="Student ID">
-<input type="text" id="section" placeholder="Section">
+
+<input type="text" id="studentIdInput" placeholder="Student ID">
+
+<input type="text" id="sectionInput" placeholder="Section">
+
 <input type="date" id="date">
 
 <button onclick="generate()">
@@ -195,7 +258,8 @@ Print Cover Page
 <img
 id="coverLogo"
 class="logo"
-src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg">
+src="https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg"
+alt="University Logo">
 
 <div class="university" id="uni">
 Presidency University
@@ -203,7 +267,7 @@ Presidency University
 
 <div class="department" id="dept"></div>
 
-<div class="heading">
+<div class="heading" id="coverHeading">
 ASSIGNMENT
 </div>
 
@@ -249,162 +313,62 @@ Date of Submission:
 </div>
 
 </div>
+
 <script>
-
-const universityLogos = {
-
-"Presidency University":
-"https://upload.wikimedia.org/wikipedia/en/0/04/Presidency_University%2C_Bangladesh_Logo.svg",
-
-"Daffodil International University":
-"https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Daffodil_International_University_logo.svg/320px-Daffodil_International_University_logo.svg.png",
-
-"North South University":
-"https://upload.wikimedia.org/wikipedia/en/5/55/North_South_University_Monogram.svg",
-
-"BRAC University":
-"https://upload.wikimedia.org/wikipedia/en/4/42/BRAC_University_Logo.svg"
-
-};
-
-document.getElementById("university")
-.addEventListener("change",function(){
-
-    const uni=this.value;
-
-    if(universityLogos[uni]){
-        document.getElementById("coverLogo").src=
-        universityLogos[uni];
-    }
-
-});
 
 function generate(){
 
-    document.getElementById("cover").style.display="block";
+const uni =
+document.getElementById("university").value;
 
-    const uni=
-    document.getElementById("university").value;
+document.getElementById("cover").style.display="block";
 
-    if(universityLogos[uni]){
-        document.getElementById("coverLogo").src=
-        universityLogos[uni];
-    }
+document.getElementById("uni").innerText = uni;
 
-    document.getElementById("uni").innerText=uni;
+document.getElementById("dept").innerText =
+document.getElementById("department").value;
 
-    document.getElementById("dept").innerText=
-    document.getElementById("department").value;
+document.getElementById("coverHeading").innerText =
+document.getElementById("coverType").value;
 
-    document.getElementById("ct").innerText=
-    document.getElementById("courseTitle").value;
+document.getElementById("ct").innerText =
+document.getElementById("courseTitle").value;
 
-    document.getElementById("cc").innerText=
-    document.getElementById("courseCode").value;
+document.getElementById("cc").innerText =
+document.getElementById("courseCode").value;
 
-    document.getElementById("teacherName").innerText=
-    document.getElementById("teacher").value;
+document.getElementById("teacherName").innerText =
+document.getElementById("teacher").value;
 
-    document.getElementById("teacherDes").innerText=
-    document.getElementById("designation").value;
+document.getElementById("teacherDes").innerText =
+document.getElementById("designation").value;
 
-    document.getElementById("teacherDept").innerText=
-    "Department of " +
-    document.getElementById("department").value;
+document.getElementById("teacherDept").innerText =
+"Department of " +
+document.getElementById("department").value;
 
-    document.getElementById("teacherUni").innerText=
-    uni;
+document.getElementById("teacherUni").innerText =
+uni;
 
-    document.getElementById("studentName").innerText=
-    document.getElementById("student").value;
+document.getElementById("studentName").innerText =
+document.getElementById("student").value;
 
-    document.getElementById("studentId").innerText=
-    document.getElementById("id").value;
+document.getElementById("studentId").innerText =
+document.getElementById("studentIdInput").value;
 
-    document.getElementById("studentSection").innerText=
-    document.getElementById("section").value;
+document.getElementById("studentSection").innerText =
+document.getElementById("sectionInput").value;
 
-    document.getElementById("submissionDate").innerText=
-    document.getElementById("date").value;
+document.getElementById("submissionDate").innerText =
+document.getElementById("date").value;
+
 }
 
 function printCover(){
-
-    const cover =
-    document.getElementById("cover").outerHTML;
-
-    const win =
-    window.open("","","width=900,height=1200");
-
-    win.document.write(`
-    <html>
-    <head>
-    <title>Cover Page</title>
-
-    <style>
-
-    @page{
-        size:A4;
-        margin:0;
-    }
-
-    body{
-        margin:0;
-        padding:0;
-        font-family:"Times New Roman",serif;
-    }
-
-    .cover{
-        width:210mm;
-        height:297mm;
-        padding:15mm;
-        box-sizing:border-box;
-        text-align:center;
-    }
-
-    .logo{
-        width:80px;
-        margin-bottom:15px;
-    }
-
-    .university{
-        font-size:24px;
-        font-weight:bold;
-    }
-
-    .heading{
-        margin-top:30px;
-        font-size:20px;
-        font-weight:bold;
-    }
-
-    .section{
-        margin-top:35px;
-    }
-
-    .footer{
-        margin-top:40px;
-    }
-
-    </style>
-
-    </head>
-
-    <body>
-    ${cover}
-    </body>
-
-    </html>
-    `);
-
-    win.document.close();
-
-    setTimeout(()=>{
-        win.print();
-    },500);
+window.print();
 }
 
 </script>
 
 </body>
-</html> 
+</html>
